@@ -1,14 +1,5 @@
-export type User = {
-    id: number;
-    name: string;
-    email: string;
-    avatar?: string;
-    email_verified_at: string | null;
-    created_at: string;
-    updated_at: string;
-    [key: string]: unknown; // This allows for additional properties...
-};
+export type User = { id: number; name: string };
 
-export type Auth = {
-    user: User;
-};
+export type Account = User & { phone: string; is_active: boolean };
+
+export type Auth = { user: User | null };

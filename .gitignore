@@ -12,8 +12,9 @@
 /storage/pail
 /vendor
 .env
-.env.backup
-.env.production
+.env.*
+!.env.example
+/compose.production.yaml
 .phpactor.json
 .phpunit.result.cache
 Homestead.json

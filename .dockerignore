@@ -1,0 +1,17 @@
+.git
+.env*
+auth.json
+node_modules
+vendor
+public/build
+public/hot
+public/fonts-manifest.dev.json
+public/storage
+bootstrap/cache/*.php
+storage/**
+!storage/**/
+!storage/**/.gitignore
+docs
+.agents
+.claude
+.codex

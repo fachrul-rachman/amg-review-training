@@ -3,9 +3,63 @@
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
+@font-face {
+    font-family: 'Bricolage Grotesque';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/bricolage-grotesque-700-latin.woff2') format('woff2');
+}
+
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+    --color-brand: #087aa5;
+    --color-review-blue: #075e80;
+    --color-review-neon: #22d3ee;
+    --color-ink: #101828;
+    --color-canvas: #edf3f8;
+    --color-surface: #ffffff;
+    --color-rating: #f5b91c;
+    --font-review-display: 'Bricolage Grotesque', var(--font-sans);
+}
+
+@keyframes review-check {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.review-calendar:popover-open {
+    display: block;
+}
+
+.review-calendar[open]::backdrop {
+    background: rgb(15 23 42 / 25%);
+}
+
+.admin-edit-dialog:modal {
+    overscroll-behavior: contain;
+}
+
+.admin-edit-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgb(15 23 42 / 40%);
+}
+
+@supports (position-area: block-end span-inline-end) {
+    .review-calendar:popover-open {
+        inset: auto;
+        position-area: block-end span-inline-end;
+        position-try-fallbacks:
+            flip-block,
+            flip-inline,
+            flip-block flip-inline;
+        margin: 0.35rem 0;
+    }
 }

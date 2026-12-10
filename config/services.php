@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret' => env('TURNSTILE_SECRET_KEY'),
+        'hostname' => env('TURNSTILE_EXPECTED_HOSTNAME'),
+        'action' => env('TURNSTILE_ACTION', 'submit_review'),
+        'ip_limit' => (int) env('PUBLIC_IP_RATE_LIMIT', 30),
+        'session_limit' => (int) env('PUBLIC_SESSION_RATE_LIMIT', 5),
+    ],
+
 ];
